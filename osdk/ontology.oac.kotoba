@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5820
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.governedcrmsubscriptionpipeline.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5820")
+  (:iri-base "https://itonami.cloud/ns/governed-crm-subscription-pipeline#")
+
+  (class :governed-crm-subscription-pipeline/SalesOpportunity
+    (:extends [:kotoba/Resource])
+    (:implements [:governed-crm-subscription-pipeline/DomainGovernedArtifact])
+    (:primary-key :governed-crm-subscription-pipeline/entityId)
+    (:required [:governed-crm-subscription-pipeline/entityId :governed-crm-subscription-pipeline/dealName :governed-crm-subscription-pipeline/pipelineStage :governed-crm-subscription-pipeline/dealValue :governed-crm-subscription-pipeline/discountPercent :governed-crm-subscription-pipeline/closedAt :governed-crm-subscription-pipeline/isConvertible])
+    (:invariant "No deal transition or discount commit may proceed without explicit SubscriptionGovernor approval; the governor operates independently of the")
+    (:meaning "Independent governance layer that wraps the RevOps-LLM advisor and enforces discount-authority, entitlement-scope, stage-sequence, double-cl"))
+
+  (class :governed-crm-subscription-pipeline/AccountRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:governed-crm-subscription-pipeline/DomainGovernedArtifact])
+    (:primary-key :governed-crm-subscription-pipeline/entityId)
+    (:required [:governed-crm-subscription-pipeline/entityId :governed-crm-subscription-pipeline/accountName :governed-crm-subscription-pipeline/industryCode :governed-crm-subscription-pipeline/annualRevenue])
+    (:invariant "Requested discountPercent must not exceed the rep's authorized maximum; any excess triggers a gate failure and audit entry.")
+    (:meaning "Evaluates whether a rep's discount authority limits permit the requested discount percentage before allowing a deal commit."))
+
+  (class :governed-crm-subscription-pipeline/SubscriptionEntitlement
+    (:extends [:kotoba/Resource])
+    (:implements [:governed-crm-subscription-pipeline/DomainGovernedArtifact])
+    (:primary-key :governed-crm-subscription-pipeline/entityId)
+    (:required [:governed-crm-subscription-pipeline/entityId :governed-crm-subscription-pipeline/planTier :governed-crm-subscription-pipeline/seatCount :governed-crm-subscription-pipeline/renewalDate :governed-crm-subscription-pipeline/isActive])
+    (:invariant "All requested entitlement parameters must be a subset of the account's active SubscriptionEntitlement; out-of-scope requests are rejected.")
+    (:meaning "Validates that requested subscription features and seat counts fall within the account's active entitlement scope."))
+
+  (class :governed-crm-subscription-pipeline/PipelineStageTransition
+    (:extends [:kotoba/Resource])
+    (:implements [:governed-crm-subscription-pipeline/DomainGovernedArtifact])
+    (:primary-key :governed-crm-subscription-pipeline/entityId)
+    (:required [:governed-crm-subscription-pipeline/entityId :governed-crm-subscription-pipeline/fromStage :governed-crm-subscription-pipeline/toStage :governed-crm-subscription-pipeline/transitionedAt :governed-crm-subscription-pipeline/governorApproved])
+    (:invariant "Only transitions defined in the valid stage-sequence graph are permitted; invalid transitions (e.g., skipping stages or reverting without ap")
+    (:meaning "Enforces valid pipeline stage transitions according to the defined stage-sequence graph."))
+
+  (class :governed-crm-subscription-pipeline/RevenueRecognitionEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:governed-crm-subscription-pipeline/DomainGovernedArtifact])
+    (:primary-key :governed-crm-subscription-pipeline/entityId)
+    (:required [:governed-crm-subscription-pipeline/entityId :governed-crm-subscription-pipeline/recognizedAmount :governed-crm-subscription-pipeline/recognitionPeriodStart :governed-crm-subscription-pipeline/recognitionPeriodEnd :governed-crm-subscription-pipeline/isReversed])
+    (:invariant "A SalesOpportunity may have at most one transition where toStage is a terminal state (closed-won or closed-lost); any subsequent close attem")
+    (:meaning "Prevents a deal from being closed more than once, ensuring pipeline integrity."))
+
+  (class :governed-crm-subscription-pipeline/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:governed-crm-subscription-pipeline/DomainGovernedArtifact])
+    (:primary-key :governed-crm-subscription-pipeline/entityId)
+    (:required [:governed-crm-subscription-pipeline/entityId :governed-crm-subscription-pipeline/eventType :governed-crm-subscription-pipeline/actorIdentity :governed-crm-subscription-pipeline/occurredAt :governed-crm-subscription-pipeline/gateResult])
+    (:invariant "Audit entries are append-only and immutable; no existing entry may be modified or deleted, ensuring a complete and tamper-evident compliance")
+    (:meaning "Append-only, immutable ledger recording all governance decisions, gate evaluations, and state changes for compliance and traceability."))
+
+  (relation :governed-crm-subscription-pipeline/accountHasOpportunity
+    (:from :governed-crm-subscription-pipeline/AccountRecord)
+    (:to :governed-crm-subscription-pipeline/SalesOpportunity)
+    (:foreign-key :governed-crm-subscription-pipeline/entityId))
+
+  (relation :governed-crm-subscription-pipeline/accountHoldsEntitlement
+    (:from :governed-crm-subscription-pipeline/AccountRecord)
+    (:to :governed-crm-subscription-pipeline/SubscriptionEntitlement)
+    (:foreign-key :governed-crm-subscription-pipeline/entityId))
+
+  (relation :governed-crm-subscription-pipeline/opportunityHasTransition
+    (:from :governed-crm-subscription-pipeline/SalesOpportunity)
+    (:to :governed-crm-subscription-pipeline/PipelineStageTransition)
+    (:foreign-key :governed-crm-subscription-pipeline/entityId))
+
+  (relation :governed-crm-subscription-pipeline/entitlementGeneratesRevenue
+    (:from :governed-crm-subscription-pipeline/SubscriptionEntitlement)
+    (:to :governed-crm-subscription-pipeline/RevenueRecognitionEntry)
+    (:foreign-key :governed-crm-subscription-pipeline/entityId))
+
+  (relation :governed-crm-subscription-pipeline/transitionLoggedInAudit
+    (:from :governed-crm-subscription-pipeline/PipelineStageTransition)
+    (:to :governed-crm-subscription-pipeline/AuditLedgerEntry)
+    (:foreign-key :governed-crm-subscription-pipeline/entityId))
+
+  (action :governed-crm-subscription-pipeline/advance-pipeline-stage
+    (:target :governed-crm-subscription-pipeline/SalesOpportunity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a deal to the next pipeline stage after validating stage-sequence validity and double-close prevention via the SubscriptionGovernor."))
+
+  (action :governed-crm-subscription-pipeline/apply-discount-authority
+    (:target :governed-crm-subscription-pipeline/SalesOpportunity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies a discount to a deal after checking the rep's discount-authority limits against the requested discount percentage."))
+
+  (action :governed-crm-subscription-pipeline/validate-entitlement-scope
+    (:target :governed-crm-subscription-pipeline/SubscriptionEntitlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks whether the requested subscription features or seat counts fall within the account's current entitlement scope before committing."))
+
+  (action :governed-crm-subscription-pipeline/recognize-subscription-revenue
+    (:target :governed-crm-subscription-pipeline/RevenueRecognitionEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a straight-line ASC 606 / IFRS 15 revenue recognition entry for the current subscription period."))
+
+  (action :governed-crm-subscription-pipeline/record-governance-audit
+    (:target :governed-crm-subscription-pipeline/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry capturing a governance gate evaluation result for compliance traceability."))
+
+)

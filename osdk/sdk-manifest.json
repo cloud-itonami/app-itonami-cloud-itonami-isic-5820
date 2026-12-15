@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-582-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5820",
+  "ontologySha256": "80a02024596e86d120184ea2a0ab1c5bd9d1da50e316d43c4cc7b43ceb1f1916",
+  "ontologyMetadataSha256": "a7c2d5f566e1e114e5bed39afc020c49e8545b3e8c6cc5e6a39212fb3452edf2",
+  "sdkTreeSha256": "f082081e0f83d5275e0e4f9ad3126e2754239ce55fda9d9674652af1dd6405c8",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b382542b57dc91bfb7b7fcd96fe10143c47a122927967f7509fe40b4bfc20e2e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fa5887009be7317ccdbea82de94bce6d8aca217ebaa5edfea114eadca631de9e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3b2524f25e05556d9a1eb91f9a4d227707d1c60a7731b1b4b57c5bb9ddfd2f61"
+    },
+    {
+      "path": "sdk/ontology/actions/advancePipelineStage.ts",
+      "sha256": "8637a0fdb60d5b79b468bca50b9b2c84b7a370ebcfdb662fde9139088f31b6e5"
+    },
+    {
+      "path": "sdk/ontology/actions/applyDiscountAuthority.ts",
+      "sha256": "95fb68057b8219d5d0bc2b717a5ce03bf266d7a7a39e8a3ef93f9307eb19d74f"
+    },
+    {
+      "path": "sdk/ontology/actions/recognizeSubscriptionRevenue.ts",
+      "sha256": "8037fb01209c6932d842f3879c2159a4142e16ca8e19105d8152920ddf7cabc4"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceAudit.ts",
+      "sha256": "48a0a6b87897a9b0a001f9706c79c39063a19afd9430617faa33fa4b2111f9ca"
+    },
+    {
+      "path": "sdk/ontology/actions/validateEntitlementScope.ts",
+      "sha256": "8348c0c807e644c63cf99e2c063b944ca0bdffffd06099156ede4f6000c1890b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9c341c322114dd972e4ceb27075145077cfc4e0a01f1f14f9d7d898e8301afc9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "66b411ad5f9c0b060700fbe7299cd69c161bed268906cbf2dad6f99c3f89e241"
+    },
+    {
+      "path": "sdk/ontology/objects/AccountRecord.ts",
+      "sha256": "7aab48868dd18cbfd6c941daed0467aff06de949f98fb208346227b8177aea7e"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "63ccbd79194d19e47adcc23e3c10ca544364b7b32105a0ed470be12a840a911d"
+    },
+    {
+      "path": "sdk/ontology/objects/PipelineStageTransition.ts",
+      "sha256": "179a83cf27c9b813330239f80cc0e3c264de19163131441d301b0e3177842aa5"
+    },
+    {
+      "path": "sdk/ontology/objects/RevenueRecognitionEntry.ts",
+      "sha256": "9a26c65658ba4005a4d9f2972b5945c52aa4fc1f1440373d2d48b39e940252d1"
+    },
+    {
+      "path": "sdk/ontology/objects/SalesOpportunity.ts",
+      "sha256": "75cc183532c0accd6ec036c0214fc813031951b64312dc6f60b77c61bba38dca"
+    },
+    {
+      "path": "sdk/ontology/objects/SubscriptionEntitlement.ts",
+      "sha256": "65451f390d53c7f3903e4e20d30402e85cd2b0e87a1f3c6bccc82c237a69e842"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
