@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/governed-crm-subscription-pipeline-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isic-5820-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-582-v1';
 /**
